@@ -1,0 +1,3 @@
+{% extends 'base.html' %}{% block title %}Импорт товаров{% endblock %}{% block body %}
+<div class="panel narrow"><a href="/admin/">← Управление центром</a><h1>Импорт товаров</h1>
+<p>Выберите CSV в UTF-8 по образцу из папки data. Товары с совпадающими кодами обновятся. Остальные останутся в каталоге.</p><form method="post" enctype="multipart/form-data">{% csrf_token %}<label>Файл до 10 МБ<input type="file" name="catalog" accept=".csv" required></label><p><button>Загрузить каталог</button></p></form></div>{% endblock %}

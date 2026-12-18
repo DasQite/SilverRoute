@@ -1,0 +1,11 @@
+{% extends 'base.html' %}{% block title %}Корзина{% endblock %}{% block body %}<h1>Корзина</h1>
+{% for s in sections %}<section id="b{{ s.booking.pk }}" class="section">
+<div class="between"><h2>{{ s.booking.activity }}</h2><a href="{% url 'kit' s.booking.pk %}">Изменить список вещей</a></div>
+<div class="columns">
+<div class="stack">{% include 'orders.html' with orders=s.orders b=s.booking %}</div>
+<aside class="panel">{% include 'budget.html' with total=s.total required=s.required rest=s.rest excess=s.excess required_excess=s.required_excess missing=s.missing %}
+{% if s.items %}<form action="{% url 'share' s.booking.pk %}" method="post">{% csrf_token %}<button class="wide">{% include 'i.html' with i='share' %}Поделиться корзиной</button></form>
+<p class="muted">Ссылка действует 24 часа. В ней сохранится текущий состав корзины без данных профиля.</p>{% endif %}
+{% for link,url in s.links %}<hr><label>До {{ link.expires|date:"d.m H:i" }}<input readonly value="{{ url }}" onfocus="this.select()"></label><div class="actions"><button type="button" class="copy secondary" data-copy="{{ url }}" hidden>Скопировать</button><form method="post" action="{% url 'revoke' link.token %}">{% csrf_token %}<button class="danger link">Отозвать</button></form></div>{% endfor %}
+</aside></div></section>
+{% empty %}<div class="panel"><p>Здесь появятся товары из ваших списков вещей.</p><a class="primary" href="/">Выбрать занятие</a></div>{% endfor %}{% endblock %}

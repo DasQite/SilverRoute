@@ -1,0 +1,3 @@
+{% csrf_token %}{{ form.non_field_errors }}
+{% for field in form %}<div class="field">{% if field.field.widget.input_type == 'checkbox' %}<label class="withicon">{{ field }} {{ field.label }}</label>{% else %}{{ field.label_tag }}{{ field }}{% endif %}
+{{ field.errors }}{% if field.help_text %}<div class="muted">{{ field.help_text|safe }}</div>{% endif %}</div>{% endfor %}

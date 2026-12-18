@@ -1,0 +1,10 @@
+{% for o in orders %}<section class="panel"><h3>{{ o.name }}</h3>
+{% for line in o.lines %}<div class="orderline"><div class="between"><span>{{ line.item.title }} · {{ line.item.code }}</span><strong>{{ line.item.price|rub }}</strong></div>
+{% if line.product.stale %}<div class="warning">Цена могла устареть</div>{% endif %}
+{% if not o.seller.sbp and line.product %}<a href="{% if line.product.url %}{{ line.product.url }}{% else %}{% url 'product' line.product.pk %}{% endif %}" rel="noreferrer">Карточка товара у продавца</a>{% endif %}
+</div>{% endfor %}
+<div class="between"><strong>Заказ на {{ o.total|rub }}</strong>
+{% if o.changed %}<p class="warning">Предложение изменилось. Нужна новая корзина.</p>
+{% elif not o.seller.available %}<p class="warning">Продавец временно недоступен.</p>
+{% elif o.seller.sbp %}<a class="primary" href="{% if link %}{% url 'pay_shared' link.token o.seller.pk %}{% else %}{% url 'pay' b.pk o.seller.pk %}{% endif %}">Купить через СБП</a>{% endif %}</div></section>
+{% empty %}<div class="panel">В корзине пока нет товаров. Проверьте параметры подбора и список вещей.</div>{% endfor %}

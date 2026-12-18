@@ -1,0 +1,6 @@
+<div class="offer">
+<div class="between"><strong>{{ product.title }} · {{ product.code }}</strong><b>{{ product.actual|rub }}</b></div>
+<p>{{ product.details }}</p><p>{{ product.seller.name }} · Обновлено {{ product.updated|date:"d.m.Y H:i" }}</p>
+{% if product.discount %}<p>{{ product.terms }} · {{ product.discount|rub }} {% if product.confirmed %}уже вычтено из цены{% else %}не учтено, скидка не подтверждена{% endif %}</p>{% else %}<p>Без льготной скидки</p>{% endif %}
+{% if product.stale %}<p class="warning">Цена могла устареть. Уточните её у продавца.</p>{% endif %}
+{% if not product.stock %}<p>Нет в наличии</p>{% endif %}</div>

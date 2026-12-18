@@ -1,0 +1,21 @@
+{% extends 'base.html' %}{% block title %}{{ g.title }}{% endblock %}
+{% block body %}<a href="/" class="back">← Все занятия</a>
+<div class="columns"><article class="panel">
+<div class="scene hero {{ g.picture }}"></div>
+<h1>{{ g.title }}</h1><p>{{ g.description }}</p>
+<p class="withicon">{% include 'i.html' with i='pin' %}{{ g.district }} · {{ g.address }}</p>
+<p class="withicon">{% include 'i.html' with i='clock' %}{{ g.date|date:"l, j E Y" }} · {{ g.time|time:"H:i" }} · {{ g.minutes }} мин</p>
+<p class="withicon">{% include 'i.html' with i='people' %}Возраст от {{ g.min_age }} до {{ g.max_age }} лет</p>
+<p class="withicon">{% include 'i.html' with i='tag' %}{{ g.benefit }}</p>
+</article><aside class="panel">
+<div class="between"><h2>{% if g.cost %}{{ g.cost|rub }}{% else %}Бесплатно{% endif %}</h2><strong>{{ g.free|places }}</strong></div>
+{% if booking %}<p>Вы уже записаны.</p><a href="{% url 'kit' booking.pk %}" class="primary">Открыть список</a>
+{% elif invalid_age %}<p>Для участия нужно быть в возрасте от {{ g.min_age }} до {{ g.max_age }} лет.</p><a class="primary" href="/">Выбрать другую группу</a>
+{% elif not g.free %}<p>Все места заняты.</p><a class="primary" href="/">Выбрать другую группу</a>
+{% elif not user.is_authenticated %}<p>Войдите, чтобы подтвердить запись.</p><div class="stack"><a class="primary" href="{% url 'login' %}?next={{ request.path }}">Войти</a><a class="secondary" href="{% url 'register' %}?next={{ request.path }}">Создать профиль</a>{% if g.picture == 'walk' %}{% include 'demo.html' %}{% endif %}</div>
+{% elif not p %}<p>Для записи укажите возраст.</p><a href="{% url 'profile' %}" class="primary">Заполнить профиль</a>
+{% else %}<p>После подтверждения мы сохраним за вами одно место.</p>
+<form method="post">{% csrf_token %}<button class="wide">Подтвердить запись</button></form>{% endif %}
+<hr><h3>Что взять с собой</h3><ul>{% for rule in rules %}<li>{{ rule.get_kind_display }}{% if not rule.required %} (по желанию){% endif %}</li>{% empty %}<li>Ничего дополнительно не нужно.</li>{% endfor %}</ul>
+<p class="muted">Покупать вещи для записи не обязательно.</p>
+</aside></div>{% endblock %}

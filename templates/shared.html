@@ -1,0 +1,2 @@
+{% extends 'base.html' %}{% block title %}Корзина по ссылке{% endblock %}{% block body %}<section class="narrow stack"><h1>Вам прислали корзину</h1>
+{% include 'orders.html' %}<div class="between"><h2>Итого</h2><strong class="sum">{{ total|rub }}</strong></div><p>Доступ до {{ link.expires|date:"d.m.Y H:i" }} по Москве. Оплата учебная.</p></section>{% endblock %}

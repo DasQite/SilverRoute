@@ -1,0 +1,27 @@
+{% load static %}<!DOCTYPE html>
+<html lang="ru"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Занятия{% endblock %} · Серебряный маршрут</title>
+<link rel="icon" href="/static/img/logo.svg"><link rel="stylesheet" href="{% static 'style.css' %}">
+<script defer src="{% static 'app.js' %}"></script></head>
+<body><a href="#main" class="skip">Перейти к содержанию</a>
+<header><div class="wrap head">
+<a href="/" class="brand"><img src="/static/img/logo.svg" alt="" width="54" height="54"><span>Серебряный<br>маршрут</span></a>
+{% if not public %}
+<nav aria-label="Основное меню">
+<a href="/" {% if tab == 'home' %}aria-current="page"{% endif %}>{% include 'i.html' with i='home' %}Занятия</a>
+<a href="{% url 'records' %}" {% if tab == 'records' %}aria-current="page"{% endif %}>{% include 'i.html' with i='records' %}Мои записи</a>
+<a href="{% url 'carts' %}" {% if tab == 'carts' %}aria-current="page"{% endif %}>{% include 'i.html' with i='cart' %}Корзина</a>
+</nav>{% endif %}
+<div class="account">
+<button type="button" class="font" aria-label="Увеличить шрифт" aria-pressed="false" title="Увеличить шрифт" hidden>А<span>а</span>+</button>
+{% if not public %}
+{% if user.is_authenticated %}<a class="secondary" href="{% url 'profile' %}">{% include 'i.html' with i='user' %}Профиль</a>
+{% else %}<a class="secondary" href="{% url 'login' %}">{% include 'i.html' with i='user' %}Войти</a>{% endif %}{% endif %}
+</div></div></header>
+<main id="main" class="wrap">
+{% for message in messages %}<div class="notice {{ message.tags }}" role="status">{{ message }}</div>{% endfor %}
+{% block body %}{% endblock %}
+</main>
+<footer><div class="wrap between"><span>Серебряный маршрут · Учебный стенд</span>{% if not public %}<div class="actions">{% if user.is_staff %}<a href="/admin/">Управление</a><a href="{% url 'upload' %}">Импорт CSV</a>{% endif %}{% if user.is_authenticated %}<form action="{% url 'logout' %}" method="post">{% csrf_token %}<button class="link">Выйти</button></form>{% else %}<a href="/admin/">Вход для сотрудников</a>{% endif %}</div>{% endif %}</div></footer>
+</body></html>

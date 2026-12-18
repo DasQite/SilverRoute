@@ -1,0 +1,6 @@
+{% extends 'base.html' %}{% block title %}СБП{% endblock %}{% block body %}<section class="panel narrow"><div class="meta">Учебная страница продавца</div>
+<h1>{{ order.name }}</h1><p>Проверка заказа перед оплатой через СБП</p>
+{% for line in order.lines %}<div class="between orderline"><span>{{ line.item.title }} · {{ line.item.code }}</span><strong>{{ line.item.price|rub }}</strong></div>{% endfor %}
+<p class="sum">Итого {{ order.total|rub }}</p><p>Это имитация оплаты. Деньги не списываются.</p>
+<form method="post" class="actions">{% csrf_token %}<input type="hidden" name="stamp" value="{{ stamp }}">{% if order.seller.available and not order.changed %}<button name="action" value="confirm">Подтвердить оплату</button>{% else %}<p>Условия изменились. Обновите корзину.</p>{% endif %}<button class="secondary" name="action" value="cancel">Отменить оплату</button></form>
+</section>{% endblock %}

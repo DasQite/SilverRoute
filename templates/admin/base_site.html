@@ -1,0 +1,9 @@
+{% extends "admin/base_site.html" %}
+{% block extrastyle %}{{ block.super }}
+<style>
+html{font-size:18px}body,body td,body th,body label,body input,body select,body textarea,body a,body button,body .button{font-size:1rem}
+body input:not([type=checkbox],[type=radio]),body button,body .button,body select,body input[type=submit]{min-height:44px}
+body a:focus-visible,body button:focus-visible,body input:focus-visible{outline:3px solid #d87c0c;outline-offset:3px}
+</style>
+{% endblock %}
+{% block nav-global %}{% if user.is_staff %}<a href="{% url 'upload' %}">Импорт каталога CSV</a>{% endif %}{% endblock %}

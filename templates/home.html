@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block body %}
+<div class="between intro"><div><h1>Занятия в Москве</h1><p class="lead">Выберите занятие и узнайте, что взять с собой.</p></div>
+{% if not user.is_authenticated %}{% include 'demo.html' %}{% endif %}</div>
+<form class="filter" role="search">
+<label>{% include 'i.html' with i='search' %}<input name="q" type="search" aria-label="Название занятия" placeholder="Название занятия" maxlength="100" value="{{ filters.q }}"></label>
+<label>{% include 'i.html' with i='pin' %}<select aria-label="Район" name="district"><option value="">Все районы</option>{% for d in districts %}<option {% if filters.district == d %}selected{% endif %}>{{ d }}</option>{% endfor %}</select></label>
+<label>{% include 'i.html' with i='calendar' %}<select aria-label="День недели" name="day"><option value="">Любой день</option>{% for d in days %}<option value="{{ forloop.counter }}" {% if filters.day == forloop.counter|stringformat:"s" %}selected{% endif %}>{{ d }}</option>{% endfor %}</select></label>
+<label>{% include 'i.html' with i='tag' %}<select aria-label="Стоимость" name="cost"><option value="">Любая цена</option><option value="free" {% if filters.cost == 'free' %}selected{% endif %}>Бесплатно</option><option value="paid" {% if filters.cost == 'paid' %}selected{% endif %}>Платно</option></select></label>
+<button>Найти</button>
+</form>
+{% if filters.q or filters.day or filters.cost or filters.district %}<div class="between result"><strong>Найдено занятий · {{ groups|length }}</strong><a href="/">Сбросить фильтры</a></div>{% endif %}
+<div class="grid">
+{% for g in groups %}
+<article class="card">
+<div class="scene {{ g.picture }}"><span class="price {% if g.cost %}paid{% endif %}">{% if g.cost %}{{ g.cost|rub }}{% else %}Бесплатно{% endif %}</span></div>
+<div class="inside">
+<div class="meta">{% include 'i.html' with i='calendar' %}{{ g.date|date:"j E" }}, {{ g.date|date:"D"|lower }} <span>·</span> {{ g.time|time:"H:i" }}</div>
+<h2><a href="{% url 'detail' g.pk %}">{{ g.title }}</a></h2>
+<p class="withicon">{% include 'i.html' with i='pin' %}{{ g.district }} <span>·</span> {{ g.min_age }}–{{ g.max_age }} лет</p>
+<div class="between end">
+<span class="withicon {% if g.free < 3 %}low{% endif %}">{% if g.current %}{% include 'i.html' with i='check' %}Вы записаны{% elif g.free %}{% include 'i.html' with i='people' %}{{ g.free|places }}{% else %}Мест нет{% endif %}</span>
+{% if g.current %}<a class="secondary" href="{% url 'kit' g.current %}">Мой список</a>{% else %}<a class="primary" href="{% url 'detail' g.pk %}">{% if g.free %}Записаться{% else %}Подробнее{% endif %}{% include 'i.html' with i='right' %}</a>{% endif %}
+</div></div></article>
+{% empty %}<div class="panel empty"><h2>Занятий по этим условиям нет</h2><p>Попробуйте другой день или район.</p><a class="secondary" href="/">Показать все занятия</a></div>{% endfor %}</div>
+{% endblock %}

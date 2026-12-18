@@ -1,0 +1,25 @@
+{% extends 'base.html' %}{% block title %}Список вещей{% endblock %}{% block body %}
+<a class="back" href="{% url 'records' %}">← Мои записи</a><h1>Что взять с собой</h1>
+<p class="lead">{{ booking.activity.title }} · {{ booking.activity.date|date:"j E Y" }} · {{ season }}</p>
+<div class="columns kit">
+<div class="stack">
+{% for row in rows %}
+{% ifchanged row.rule.required %}<h2>{% if row.rule.required %}Обязательно{% else %}По желанию{% endif %}</h2>{% endifchanged %}
+<section class="panel item" id="item-{{ row.rule.kind }}">
+<div class="between"><h3>{{ row.rule.get_kind_display }}</h3>{% if row.owned %}<strong class="good">✓ Уже есть</strong>{% elif row.selected %}<span class="good">В корзине</span>{% endif %}</div>
+<p>{{ row.rule.reason }}</p>
+{% if row.product %}{% include 'offer.html' with product=row.product %}{% elif row.reason %}<p class="warning">{{ row.reason }}</p>{% endif %}
+{% if row.with_extra %}<p>С этой покупкой получится {{ row.with_extra|rub }}{% if row.excess %}, на {{ row.excess|rub }} выше бюджета{% endif %}.</p>{% endif %}
+<form method="post" class="actions">{% csrf_token %}<input type="hidden" name="kind" value="{{ row.rule.kind }}">
+{% if row.owned %}<button class="secondary" name="action" value="need">Нужно купить</button>{% else %}
+<button class="secondary" name="action" value="own">Уже есть</button>
+{% if not row.rule.required and row.product %}{% if row.selected %}<button class="link" name="action" value="drop">Убрать из корзины</button>{% else %}<button name="action" value="add">Добавить в корзину</button>{% endif %}{% endif %}{% endif %}
+</form></section>
+{% empty %}<p>На это занятие можно прийти без дополнительных вещей.</p>{% endfor %}
+</div>
+<aside class="panel sticky">{% include 'budget.html' %}
+<a class="primary wide" href="{% url 'carts' %}#b{{ booking.pk }}">{% include 'i.html' with i='cart' %}Открыть корзину</a>
+<hr><h3>Параметры подбора</h3>
+<p>Рост · {% if p.height %}{{ p.height }} см{% else %}не указан{% endif %}<br>Размер обуви · {{ p.size|default:"не указан" }}<br>Бюджет · {% if p.budget != None %}{{ p.budget|rub }}{% else %}не задан{% endif %}</p>
+{% if p.shock %}<p>Только палки с амортизацией</p>{% endif %}<a href="{% url 'profile' %}?booking={{ booking.pk }}">Изменить параметры</a>
+</aside></div>{% endblock %}

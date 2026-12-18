@@ -1,0 +1,5 @@
+<div class="between"><h2>К покупке</h2><strong class="sum">{{ total|rub }}</strong></div>
+<p>Обязательные вещи · {{ required|rub }}</p>
+{% if rest != None %}{% if excess %}<p class="warning">Сверх бюджета на {{ excess|rub }}</p>{% else %}<p class="good">Остаток бюджета · {{ rest|rub }}</p>{% endif %}{% endif %}
+{% if required_excess %}<p>Обязательные покупки превышают бюджет на {{ required_excess|rub }}.</p>{% endif %}
+{% if missing %}<p class="warning">Без цены пока {{ missing }} из обязательных вещей. Они не вошли в сумму.</p>{% endif %}

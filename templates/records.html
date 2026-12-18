@@ -1,0 +1,6 @@
+{% extends 'base.html' %}{% block title %}Мои записи{% endblock %}
+{% block body %}<div class="between intro"><h1>Мои записи</h1><a href="/" class="secondary">Выбрать занятие</a></div><div class="stack">
+{% for b in bookings %}<article class="panel record"><div class="scene {{ b.activity.picture }}"></div>
+<div><div class="meta">{{ b.activity.date|date:"l, j E" }} · {{ b.activity.time|time:"H:i" }}</div><h2>{{ b.activity.title }}</h2><p>{{ b.activity.address }}</p><a href="{% url 'remove' b.pk %}" class="danger">Отменить запись</a></div>
+<a class="primary" href="{% url 'kit' b.pk %}">Список вещей {% include 'i.html' with i='right' %}</a></article>
+{% empty %}<div class="panel"><h2>У вас пока нет записей</h2><p>Когда вы запишетесь на занятие, здесь появятся время, адрес и список вещей.</p></div>{% endfor %}</div>{% endblock %}
